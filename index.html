@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaintRequest – Professional Paint Quotes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-wrapper">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-logo">PaintRequest</a>
+      <span class="nav-meta">Lucas Ghigli · Sheridan College</span>
+    </nav>
+
+    <header class="hero">
+      <h1>Request a Custom Paint Quote</h1>
+      <p>Fast, accurate estimates for your painting project. Fill out the form below and receive your quote instantly.</p>
+    </header>
+
+    <div class="content-grid">
+      <main class="form-section">
+        <form id="quote-form">
+          <section class="form-block">
+            <h2 class="form-block-title">Contact Information</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customer-name">Full Name</label>
+                <input type="text" id="customer-name" placeholder="Enter your name" required>
+              </div>
+              <div class="form-group">
+                <label for="customer-email">Email Address</label>
+                <input type="email" id="customer-email" placeholder="you@example.com" required>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-block">
+            <h2 class="form-block-title">Room Specifications</h2>
+            <div class="form-row">
+              <div class="form-group form-group-full">
+                <label for="room-type">Room / Area to Paint</label>
+                <input type="text" id="room-type" placeholder="e.g. Living Room, Master Bedroom" required>
+              </div>
+            </div>
+            <div class="form-row form-row-split">
+              <div class="form-group">
+                <label for="room-width">Width (ft)</label>
+                <input type="number" id="room-width" placeholder="0" required min="1" step="0.1">
+              </div>
+              <div class="form-group">
+                <label for="room-length">Length (ft)</label>
+                <input type="number" id="room-length" placeholder="0" required min="1" step="0.1">
+              </div>
+            </div>
+          </section>
+
+          <section class="form-block">
+            <h2 class="form-block-title">Paint Selection</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="color-box">Paint Color</label>
+                <input type="color" id="color-box" required>
+              </div>
+              <div class="form-group form-group-flex">
+                <label for="paint-type">Paint Type</label>
+                <select id="paint-type">
+                  <option value="standard">Standard — $24.99/can</option>
+                  <option value="premium">Premium — $39.99/can</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <button type="submit" class="btn-submit">Generate Quote</button>
+        </form>
+      </main>
+
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <img src="Image/images.png" alt="Your Sales Representative" class="sidebar-rep-image">
+          <h3>Your Representative</h3>
+          <p class="sidebar-text">We're here to help you get an accurate quote for your painting project. Questions? Reach out anytime.</p>
+        </div>
+        <div class="sidebar-card sidebar-calc">
+          <h3>Price Estimate</h3>
+          <div id="calculation-preview" class="calc-preview">
+            <p class="calc-placeholder">Enter room dimensions to see estimate</p>
+          </div>
+        </div>
+        <div class="sidebar-card sidebar-features">
+          <h3>Why PaintRequest</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Instant quote calculation</li>
+            <li><i class="fas fa-check-circle"></i> Transparent pricing with tax breakdown</li>
+            <li><i class="fas fa-check-circle"></i> Standard & premium options</li>
+            <li><i class="fas fa-check-circle"></i> Download your receipt</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-brand">PaintRequest</p>
+        <p class="footer-copy">© Lucas Ghigli · Sheridan College Trafalgar</p>
+      </div>
+    </footer>
+  </div>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const widthEl = document.getElementById('room-width');
+      const lengthEl = document.getElementById('room-length');
+      const paintEl = document.getElementById('paint-type');
+      [widthEl, lengthEl, paintEl].forEach(function(el) {
+        if (el) {
+          el.addEventListener('input', updateCalculationPreview);
+          el.addEventListener('change', updateCalculationPreview);
+        }
+      });
+      updateCalculationPreview();
+    });
+  </script>
+</body>
+</html>

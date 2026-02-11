@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Quote – PaintRequest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-wrapper">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-logo">PaintRequest</a>
+      <span class="nav-meta">Lucas Ghigli · Sheridan College</span>
+    </nav>
+
+    <header class="hero hero-compact">
+      <h1>Your Paint Quote</h1>
+      <p>Review your custom estimate below.</p>
+    </header>
+
+    <main class="quote-layout">
+      <div class="quote-document">
+        <div class="quote-header">
+          <div class="quote-brand">
+            <h2>PaintRequest</h2>
+            <span>Professional Paint Quotes</span>
+          </div>
+          <div class="quote-badge">Quote</div>
+        </div>
+
+        <div class="quote-body">
+          <table class="quote-table">
+            <tbody>
+              <tr>
+                <td class="quote-label">Customer Name</td>
+                <td class="quote-value" id="customer-name"></td>
+              </tr>
+              <tr>
+                <td class="quote-label">Email</td>
+                <td class="quote-value" id="customer-email"></td>
+              </tr>
+              <tr>
+                <td class="quote-label">Room / Area</td>
+                <td class="quote-value" id="room-type"></td>
+              </tr>
+              <tr>
+                <td class="quote-label">Square Footage</td>
+                <td class="quote-value" id="square-footage"></td>
+              </tr>
+              <tr>
+                <td class="quote-label">Selected Color</td>
+                <td class="quote-value">
+                  <span id="color-swatch" class="color-swatch"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="quote-label">Paint Type</td>
+                <td class="quote-value" id="paint-type"></td>
+              </tr>
+              <tr>
+                <td class="quote-label">Paint Cans Required</td>
+                <td class="quote-value" id="paint-cans"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="quote-calculation">
+            <div class="calc-row">
+              <span class="quote-label">Subtotal</span>
+              <span class="quote-value" id="subtotal"></span>
+            </div>
+            <div class="calc-row calc-tax">
+              <span class="quote-label">HST (13%)</span>
+              <span class="quote-value" id="tax-amount"></span>
+            </div>
+            <div class="quote-total">
+              <span class="quote-total-label">Total</span>
+              <span class="quote-total-value" id="final-price"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-actions">
+          <button type="button" class="btn-primary btn-download" onclick="downloadReceipt()">
+            <i class="fas fa-download"></i> Download Receipt
+          </button>
+          <a href="index.html" class="btn-secondary">Create New Quote</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-brand">PaintRequest</p>
+        <p class="footer-copy">© Lucas Ghigli · Sheridan College Trafalgar</p>
+      </div>
+    </footer>
+  </div>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <script src="script.js"></script>
+  <script>
+    const customerName = localStorage.getItem('customerName');
+    const customerEmail = localStorage.getItem('customerEmail');
+    const roomType = localStorage.getItem('roomType');
+    const squareFootage = localStorage.getItem('squareFootage');
+    const colorBox = localStorage.getItem('colorBox');
+    const paintCans = localStorage.getItem('paintCans');
+    const paintTypeName = localStorage.getItem('paintTypeName');
+    const subtotal = localStorage.getItem('subtotal');
+    const taxAmount = localStorage.getItem('taxAmount');
+    const finalPrice = localStorage.getItem('finalPrice');
+
+    document.getElementById('customer-name').textContent = customerName || '—';
+    document.getElementById('customer-email').textContent = customerEmail || '—';
+    document.getElementById('room-type').textContent = roomType || '—';
+    document.getElementById('square-footage').textContent = squareFootage ? `${squareFootage} sq ft` : '—';
+    document.getElementById('color-swatch').style.backgroundColor = colorBox || '#ddd';
+    document.getElementById('paint-type').textContent = paintTypeName || '—';
+    document.getElementById('paint-cans').textContent = paintCans || '—';
+    document.getElementById('subtotal').textContent = subtotal ? `$${subtotal}` : '—';
+    document.getElementById('tax-amount').textContent = taxAmount ? `$${taxAmount}` : '—';
+    document.getElementById('final-price').textContent = finalPrice ? `$${finalPrice}` : '—';
+  </script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+/* PaintRequest – Professional Layout */
+
+:root {
+  --color-primary: #0f172a;
+  --color-primary-soft: #1e293b;
+  --color-accent: #0ea5e9;
+  --color-accent-hover: #0284c7;
+  --color-surface: #f8fafc;
+  --color-surface-alt: #f1f5f9;
+  --color-card: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.06);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --transition: 0.2s ease;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.site-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== Navigation ========== */
+.top-nav {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+.nav-logo {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo:hover {
+  color: var(--color-accent);
+}
+
+.nav-meta {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* ========== Hero ========== */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-soft) 100%);
+  color: #fff;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.hero-compact {
+  padding: 1.75rem 1.5rem;
+}
+
+.hero h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+/* ========== Content Grid ========== */
+.content-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem 1.5rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr 340px;
+  }
+}
+
+/* ========== Form Section ========== */
+.form-section {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+}
+
+.form-block {
+  margin-bottom: 2rem;
+}
+
+.form-block:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+.form-block-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row-split {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 500px) {
+  .form-row:not(.form-row-split) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .form-group:not(.form-group-full) {
+    flex: 1;
+    min-width: 180px;
+  }
+}
+
+.form-row-split .form-group {
+  flex: 1;
+  min-width: 120px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group-flex {
+  flex: 1;
+}
+
+.form-group-full {
+  width: 100%;
+}
+
+form label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+form input,
+form select {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition: var(--transition);
+}
+
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+form input::placeholder {
+  color: var(--color-text-muted);
+}
+
+form input[type="color"] {
+  padding: 4px;
+  height: 44px;
+  width: 100%;
+  max-width: 120px;
+  cursor: pointer;
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.25rem;
+}
+
+/* ========== Submit Button ========== */
+.btn-submit,
+.btn-primary {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-submit {
+  width: 100%;
+}
+
+.btn-submit:hover,
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.btn-submit:active,
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* ========== Sidebar ========== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar-card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+}
+
+.sidebar-rep-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--color-accent);
+}
+
+.sidebar-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.sidebar-text {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sidebar-features ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-features li {
+  font-size: 0.875rem;
+  padding: 0.4rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar-features li i {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Calculation preview in sidebar */
+.sidebar-calc .calc-preview {
+  font-size: 0.875rem;
+}
+
+.calc-placeholder {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+}
+
+.calc-row.calc-tax {
+  color: var(--color-text-muted);
+}
+
+.calc-row.calc-total {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* ========== Quote Page ========== */
+.quote-layout {
+  flex: 1;
+  padding: 0 1.5rem 3rem;
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.quote-document {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.quote-header {
+  background: var(--color-surface-alt);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.quote-brand h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.quote-brand span {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.quote-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  background: rgba(14, 165, 233, 0.1);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius);
+}
+
+.quote-body {
+  padding: 2rem;
+}
+
+.quote-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.quote-table tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.quote-table tr:last-child {
+  border-bottom: none;
+}
+
+.quote-table td {
+  padding: 0.75rem 0;
+  vertical-align: middle;
+}
+
+.quote-label {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  width: 45%;
+}
+
+.quote-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+.color-swatch {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 2px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.quote-calculation {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.quote-calculation .calc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.quote-calculation .calc-row.calc-tax {
+  color: var(--color-text-muted);
+}
+
+.quote-total {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quote-total-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.quote-total-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.quote-actions {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quote-actions .btn-primary,
+.quote-actions .btn-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.btn-secondary {
+  display: block;
+  text-align: center;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-alt);
+  border-color: var(--color-accent);
+}
+
+#color-swatch {
+  display: inline-block;
+}
+
+/* ========== Footer ========== */
+.site-footer {
+  background: var(--color-primary);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 1.25rem 1.5rem;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  margin: 0;
+  opacity: 0.8;
+}
